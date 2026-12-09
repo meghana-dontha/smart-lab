@@ -1,0 +1,1 @@
+# Inventory Django App Package

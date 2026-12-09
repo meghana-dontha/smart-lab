@@ -1,0 +1,750 @@
+/* ============================================================================
+   DESIGN SYSTEM: PROFESSIONAL
+   Ivory grounds, dark warm ink, fine gold rules, EB Garamond & Instrument Sans
+   ============================================================================ */
+
+@font-face {
+  font-family: "Professional Garamond";
+  src: local("EB Garamond"), local("EBGaramond-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Professional Garamond";
+  src: local("EB Garamond Italic"), local("EBGaramond-Italic");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Professional Instrument";
+  src: local("Instrument Sans"), local("InstrumentSans-Regular");
+  font-weight: 400 700;
+  font-style: normal;
+}
+
+:root {
+  /* Authoritative Design Tokens */
+  --dp-color-ground: #f7f4ec;
+  --dp-color-surface: #fcfaf5;
+  --dp-color-ink: #29271f;
+  --dp-color-ink-muted: #514d44;
+  --dp-color-accent: #8b713a;
+  --dp-color-accent-ink: #68501f;
+  --dp-color-line: #d4ccbd;
+  --dp-color-band-edge: #e7e0d3;
+  --dp-color-action-hover: #454034;
+  --dp-typography-display: "Professional Garamond", Georgia, serif;
+  --dp-typography-reading: "Professional Instrument", Arial, sans-serif;
+  --dp-typography-supporting: 15px;
+  --dp-typography-metadata: 12px;
+  --dp-typography-body-leading: 1.65;
+  --dp-spacing-control-gap: 24px;
+  --dp-radius-corner: 3px;
+  --dp-border-hairline: 1px;
+  --dp-motion-interaction: 160ms linear;
+
+  /* Application Token Mappings */
+  --bg-primary: var(--dp-color-ground);
+  --bg-surface: var(--dp-color-surface);
+  --bg-surface-elevated: #ffffff;
+  --bg-surface-hover: #f1ecdf;
+  --bg-card: var(--dp-color-surface);
+
+  --border-subtle: var(--dp-color-band-edge);
+  --border-medium: var(--dp-color-line);
+  --border-accent: var(--dp-color-accent);
+
+  --text-main: var(--dp-color-ink);
+  --text-muted: var(--dp-color-ink-muted);
+  --text-dim: #797263;
+
+  --accent-cyan: var(--dp-color-accent);
+  --accent-cyan-glow: rgba(139, 113, 58, 0.15);
+  --accent-indigo: var(--dp-color-accent-ink);
+  --accent-indigo-glow: rgba(104, 80, 31, 0.15);
+
+  --status-available: #226343;
+  --status-available-bg: #edf6f0;
+  --status-reserved: #8c5b16;
+  --status-reserved-bg: #fcf3e6;
+  --status-loan: #2d4f73;
+  --status-loan-bg: #edf3f8;
+  --status-danger: #992b25;
+  --status-danger-bg: #fbeeed;
+  --status-neutral: var(--dp-color-ink-muted);
+  --status-neutral-bg: #ede6d9;
+
+  --shadow-sm: 0 1px 2px rgba(41, 39, 31, 0.04);
+  --shadow-md: 0 2px 8px rgba(41, 39, 31, 0.06);
+  --shadow-lg: 0 6px 20px rgba(41, 39, 31, 0.08);
+  --shadow-glow: none;
+
+  --radius-sm: var(--dp-radius-corner);
+  --radius-md: var(--dp-radius-corner);
+  --radius-lg: var(--dp-radius-corner);
+  --radius-pill: var(--dp-radius-corner);
+
+  --font-sans: var(--dp-typography-reading);
+  --font-serif: var(--dp-typography-display);
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* ============================================================================
+   RESET & BASE STYLING
+   ============================================================================ */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--dp-color-ground);
+  color: var(--dp-color-ink);
+}
+
+body {
+  font-family: var(--dp-typography-reading);
+  font-size: var(--dp-typography-supporting);
+  background-color: var(--dp-color-ground);
+  color: var(--dp-color-ink);
+  line-height: var(--dp-typography-body-leading);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* Professional Typography Defaults */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--dp-typography-display);
+  font-weight: 400; /* Regular serif weight per design system limits */
+  color: var(--dp-color-ink);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+h1 {
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+h4 {
+  font-size: 1.1rem;
+}
+
+p {
+  color: var(--dp-color-ink-muted);
+  line-height: var(--dp-typography-body-leading);
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+/* Professional Serif Display Extensions */
+.statement-lead {
+  font-family: var(--dp-typography-display);
+  font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--dp-color-ink);
+}
+
+.statement-italic {
+  font-family: var(--dp-typography-display);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--dp-color-accent-ink);
+  margin-left: 2rem;
+  display: block;
+}
+
+.metadata-label {
+  font-family: var(--dp-typography-reading);
+  font-size: var(--dp-typography-metadata);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--dp-color-ink-muted);
+}
+
+.gold-rule {
+  height: var(--dp-border-hairline);
+  background-color: var(--dp-color-accent);
+  border: none;
+  margin: 1.5rem 0;
+}
+
+.fine-divider {
+  border: none;
+  border-top: var(--dp-border-hairline) solid var(--dp-color-line);
+  margin: 1.5rem 0;
+}
+
+/* Restrained Warm Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: var(--dp-color-ground);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--dp-color-line);
+  border-radius: var(--dp-radius-corner);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--dp-color-accent);
+}
+
+/* ============================================================================
+   LAYOUT CONTAINERS & SURFACES
+   ============================================================================ */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--dp-color-ground);
+}
+
+.main-content {
+  flex: 1;
+  max-width: 1320px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 5rem;
+}
+
+/* Professional Pale Surface (replacing dark blurred glass) */
+.glass-panel {
+  background: var(--dp-color-surface);
+  border: var(--dp-border-hairline) solid var(--dp-color-line);
+  border-radius: var(--dp-radius-corner);
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--dp-motion-interaction), box-shadow var(--dp-motion-interaction);
+}
+
+.glass-panel:hover {
+  border-color: var(--dp-color-accent);
+}
+
+.pale-band {
+  background: var(--dp-color-surface);
+  border-top: var(--dp-border-hairline) solid var(--dp-color-band-edge);
+  border-bottom: var(--dp-border-hairline) solid var(--dp-color-band-edge);
+  padding: 2.5rem 1.5rem;
+}
+
+/* ============================================================================
+   BUTTONS & ACTION CONTROLS
+   Compact rectangles, dark primary fill, outlined secondary, 3px corners
+   ============================================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.15rem;
+  font-family: var(--dp-typography-reading);
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: var(--dp-radius-corner); /* 3px barely rounded */
+  cursor: pointer;
+  transition: background-color var(--dp-motion-interaction), border-color var(--dp-motion-interaction), color var(--dp-motion-interaction);
+  border: var(--dp-border-hairline) solid transparent;
+  outline: none;
+  box-sizing: border-box;
+  text-decoration: none;
+  line-height: 1.3;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--dp-color-accent);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background: var(--dp-color-ink);
+  color: var(--dp-color-surface) !important;
+  border-color: var(--dp-color-ink);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--dp-color-action-hover);
+  border-color: var(--dp-color-action-hover);
+  color: var(--dp-color-surface) !important;
+}
+
+.btn-secondary {
+  background: var(--dp-color-surface);
+  color: var(--dp-color-ink);
+  border-color: var(--dp-color-line);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #f0eae0;
+  border-color: var(--dp-color-accent);
+  color: var(--dp-color-ink);
+}
+
+.btn-danger {
+  background: var(--status-danger-bg);
+  color: var(--status-danger);
+  border-color: rgba(153, 43, 37, 0.35);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #f7dedc;
+  border-color: var(--status-danger);
+  color: var(--status-danger);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--dp-color-ink-muted);
+  border-color: transparent;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: rgba(41, 39, 31, 0.05);
+  color: var(--dp-color-ink);
+}
+
+.btn-icon {
+  background: transparent;
+  border: var(--dp-border-hairline) solid transparent;
+  color: var(--dp-color-ink-muted);
+  cursor: pointer;
+  padding: 0.35rem;
+  border-radius: var(--dp-radius-corner);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--dp-motion-interaction);
+}
+
+.btn-icon:hover:not(:disabled) {
+  background: rgba(41, 39, 31, 0.05);
+  color: var(--dp-color-ink);
+}
+
+.btn:disabled,
+.btn-icon:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none !important;
+}
+
+/* ============================================================================
+   METADATA BADGES & CHIPS
+   Small uppercase widely tracked sans labels with barely rounded corners
+   ============================================================================ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.55rem;
+  font-family: var(--dp-typography-reading);
+  font-size: var(--dp-typography-metadata);
+  font-weight: 600;
+  border-radius: var(--dp-radius-corner); /* 3px, no pills */
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  line-height: 1.25;
+}
+
+.badge-student {
+  background: #edf3f8;
+  color: var(--status-loan);
+  border: var(--dp-border-hairline) solid rgba(45, 79, 115, 0.3);
+}
+
+.badge-faculty {
+  background: #fcf3e6;
+  color: var(--dp-color-accent-ink);
+  border: var(--dp-border-hairline) solid rgba(139, 113, 58, 0.35);
+}
+
+.badge-admin {
+  background: #fbeeed;
+  color: var(--status-danger);
+  border: var(--dp-border-hairline) solid rgba(153, 43, 37, 0.35);
+}
+
+.badge-available {
+  background: var(--status-available-bg);
+  color: var(--status-available);
+  border: var(--dp-border-hairline) solid rgba(34, 99, 67, 0.3);
+}
+
+.badge-reserved {
+  background: var(--status-reserved-bg);
+  color: var(--status-reserved);
+  border: var(--dp-border-hairline) solid rgba(140, 91, 22, 0.3);
+}
+
+.badge-loan {
+  background: var(--status-loan-bg);
+  color: var(--status-loan);
+  border: var(--dp-border-hairline) solid rgba(45, 79, 115, 0.3);
+}
+
+.badge-danger {
+  background: var(--status-danger-bg);
+  color: var(--status-danger);
+  border: var(--dp-border-hairline) solid rgba(153, 43, 37, 0.3);
+}
+
+.badge-neutral {
+  background: var(--status-neutral-bg);
+  color: var(--dp-color-ink-muted);
+  border: var(--dp-border-hairline) solid var(--dp-color-line);
+}
+
+/* ============================================================================
+   FORMS & INPUT CONTROLS
+   Pale surfaces, thin hairline rules, restrained gold focus
+   ============================================================================ */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1.2rem;
+}
+
+.form-label {
+  font-family: var(--dp-typography-reading);
+  font-size: var(--dp-typography-metadata);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--dp-color-ink-muted);
+}
+
+.form-control,
+.form-input,
+.form-select,
+.form-textarea {
+  background: var(--dp-color-surface);
+  border: var(--dp-border-hairline) solid var(--dp-color-line);
+  color: var(--dp-color-ink);
+  padding: 0.55rem 0.85rem;
+  font-family: var(--dp-typography-reading);
+  font-size: var(--dp-typography-supporting);
+  border-radius: var(--dp-radius-corner);
+  outline: none;
+  transition: border-color var(--dp-motion-interaction), box-shadow var(--dp-motion-interaction);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.form-control:focus,
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  border-color: var(--dp-color-accent);
+  box-shadow: 0 0 0 2px rgba(139, 113, 58, 0.2);
+  background: #ffffff;
+}
+
+.form-control::placeholder,
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: #9c9485;
+}
+
+select.form-control,
+.form-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23514d44' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 14px 14px;
+  padding-right: 2.25rem;
+  cursor: pointer;
+}
+
+select.form-control option,
+.form-select option {
+  background: var(--dp-color-surface);
+  color: var(--dp-color-ink);
+}
+
+textarea.form-control,
+.form-textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Checkbox and Radio styling */
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--dp-color-accent);
+  cursor: pointer;
+}
+
+/* ============================================================================
+   MODALS & DIALOGS
+   Quiet ivory ground, thin lines, warm overlay
+   ============================================================================ */
+.modal-overlay,
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(41, 39, 31, 0.5); /* Warm ink tint overlay */
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1.5rem;
+  animation: fadeIn 0.15s ease-out;
+}
+
+.modal-content,
+.modal-container {
+  background: var(--dp-color-surface);
+  border: var(--dp-border-hairline) solid var(--dp-color-line);
+  border-radius: var(--dp-radius-corner);
+  max-width: 620px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  padding: 1.75rem;
+  animation: slideUp 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+  position: relative;
+  color: var(--dp-color-ink);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.85rem;
+  border-bottom: var(--dp-border-hairline) solid var(--dp-color-band-edge);
+}
+
+.modal-title {
+  font-family: var(--dp-typography-display);
+  font-size: 1.45rem;
+  font-weight: 400;
+  color: var(--dp-color-ink);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.modal-close-btn {
+  background: transparent;
+  border: none;
+  color: var(--dp-color-ink-muted);
+  cursor: pointer;
+  padding: 0.4rem;
+  border-radius: var(--dp-radius-corner);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--dp-motion-interaction), background-color var(--dp-motion-interaction);
+}
+
+.modal-close-btn:hover {
+  background: rgba(41, 39, 31, 0.06);
+  color: var(--dp-color-ink);
+}
+
+.modal-body {
+  margin-bottom: 1.5rem;
+  color: var(--dp-color-ink);
+}
+
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: var(--dp-border-hairline) solid var(--dp-color-band-edge);
+}
+
+/* ============================================================================
+   ALERTS & SYSTEM NOTICES
+   Restrained pale backgrounds with fine borders
+   ============================================================================ */
+.alert {
+  padding: 0.75rem 1rem;
+  border-radius: var(--dp-radius-corner);
+  font-size: var(--dp-typography-supporting);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin-bottom: 1.25rem;
+  border: var(--dp-border-hairline) solid transparent;
+  line-height: 1.5;
+}
+
+.alert-danger {
+  background: var(--status-danger-bg);
+  border-color: rgba(153, 43, 37, 0.35);
+  color: var(--status-danger);
+}
+
+.alert-success {
+  background: var(--status-available-bg);
+  border-color: rgba(34, 99, 67, 0.35);
+  color: var(--status-available);
+}
+
+.alert-info {
+  background: var(--status-loan-bg);
+  border-color: rgba(45, 79, 115, 0.35);
+  color: var(--status-loan);
+}
+
+/* ============================================================================
+   DATA TABLES
+   Crisp hairline dividers, warm ivory headers, clean typography
+   ============================================================================ */
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: var(--dp-radius-corner);
+  border: var(--dp-border-hairline) solid var(--dp-color-line);
+  background: var(--dp-color-surface);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: var(--dp-typography-supporting);
+}
+
+.data-table th {
+  background: #f2ece1;
+  padding: 0.75rem 1rem;
+  font-family: var(--dp-typography-reading);
+  font-size: var(--dp-typography-metadata);
+  font-weight: 600;
+  color: var(--dp-color-ink-muted);
+  border-bottom: var(--dp-border-hairline) solid var(--dp-color-line);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 0.85rem 1rem;
+  border-bottom: var(--dp-border-hairline) solid var(--dp-color-band-edge);
+  color: var(--dp-color-ink);
+}
+
+.data-table tr:hover td {
+  background: #f7f3ea;
+}
+
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Ensure strong text and headers inside panels default to dark warm ink */
+.glass-panel strong,
+.modal-content strong,
+.data-table strong {
+  color: var(--dp-color-ink);
+}
+
+/* ============================================================================
+   ANIMATIONS & REDUCED MOTION PREFERENCES
+   "Use brief linear color and border transitions. Keep statements, images,
+   and section boundaries still. Remove transitions when reduced motion is requested."
+   ============================================================================ */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================================
+   RESPONSIVE BEHAVIOR
+   Breakpoints: 1050px, 760px, 480px per design system specification
+   ============================================================================ */
+@media (max-width: 1050px) {
+  .main-content {
+    padding: 2rem 1.25rem 4rem;
+  }
+  :root {
+    --dp-spacing-control-gap: 18px;
+  }
+}
+
+@media (max-width: 760px) {
+  .main-content {
+    padding: 1.5rem 1rem 3rem;
+  }
+  .statement-italic {
+    margin-left: 1rem;
+  }
+  .data-table th,
+  .data-table td {
+    padding: 0.65rem 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-content {
+    padding: 1.25rem 0.75rem 2.5rem;
+  }
+  .statement-lead {
+    font-size: 1.85rem;
+  }
+  .statement-italic {
+    margin-left: 0.5rem;
+    font-size: 1.1rem;
+  }
+  .btn {
+    padding: 0.5rem 0.9rem;
+    font-size: 13px;
+  }
+}
